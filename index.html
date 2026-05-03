@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santanu Dutta — Sales Compensation & Revenue Operations Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2044;
+    --blue: #1a3a6e;
+    --accent: #c8a96e;
+    --accent-light: #e8c98e;
+    --white: #f5f2ed;
+    --gray: #8a8a8a;
+    --light: #e8e4dc;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,169,110,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(10,22,40,0.98), transparent);
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--light);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 40%, rgba(26,58,110,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(200,169,110,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5) 20%, rgba(0,0,0,0.5) 80%, transparent);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+  }
+  .hero-sub {
+    max-width: 540px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,242,237,0.65);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1.5rem; align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: var(--accent);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    border: 1px solid rgba(200,169,110,0.4);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); background: rgba(200,169,110,0.08); }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 4rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+    opacity: 0;
+    animation: fadeLeft 0.8s ease 1s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+  .stat-divider {
+    width: 40px; height: 1px;
+    background: rgba(200,169,110,0.3);
+    margin-left: auto;
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; position: relative; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px;
+    height: 1px; background: var(--accent);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(245,242,237,0.75);
+  }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-text strong { color: var(--accent); font-weight: 500; }
+
+  .competencies {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .comp-item {
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(200,169,110,0.15);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: rgba(245,242,237,0.7);
+    transition: all 0.3s;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .comp-item::before {
+    content: '▹';
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .comp-item:hover {
+    border-color: rgba(200,169,110,0.5);
+    color: var(--white);
+    background: rgba(200,169,110,0.05);
+    transform: translateX(4px);
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: rgba(200,169,110,0.2);
+  }
+  .exp-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3.5rem;
+    position: relative;
+  }
+  .exp-item:last-child { padding-bottom: 0; }
+  .exp-item::before {
+    content: '';
+    position: absolute; left: -4px; top: 8px;
+    width: 9px; height: 9px;
+    border: 2px solid var(--accent);
+    background: var(--navy);
+    border-radius: 50%;
+  }
+  .exp-meta {
+    display: flex; justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gray);
+    letter-spacing: 0.1em;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(245,242,237,0.65);
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+  .exp-bullets strong { color: var(--accent-light); font-weight: 500; }
+
+  /* SKILLS */
+  .skills { background: var(--navy-mid); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    padding: 2rem;
+    border: 1px solid rgba(200,169,110,0.12);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover { border-color: rgba(200,169,110,0.35); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    padding: 0.3rem 0.7rem;
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.2);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: rgba(245,242,237,0.7);
+  }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(200,169,110,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .edu-card:hover { border-color: rgba(200,169,110,0.4); }
+  .edu-card-accent {
+    position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(200,169,110,0.15), transparent);
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .edu-year {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-bottom: 1rem;
+  }
+  .edu-detail {
+    font-size: 0.83rem;
+    color: rgba(245,242,237,0.55);
+    line-height: 1.6;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  .cert-item {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(200,169,110,0.12);
+    transition: all 0.3s;
+  }
+  .cert-item:hover { border-color: rgba(200,169,110,0.4); transform: translateX(6px); }
+  .cert-icon {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(200,169,110,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.88rem; color: rgba(245,242,237,0.8); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-intro {
+    font-size: 1rem;
+    color: rgba(245,242,237,0.6);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+  .contact-links {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid rgba(200,169,110,0.25);
+    text-decoration: none;
+    color: var(--light);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link span { font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(200,169,110,0.1);
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: rgba(200,169,110,0.4); border-radius: 2px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SD</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative; z-index:1;">
+    <p class="hero-tag">Berlin, Germany &nbsp;·&nbsp; Available for Opportunities</p>
+    <h1>Santanu<br><em>Dutta</em></h1>
+    <p class="hero-sub">Sales Incentive & Commissions leader with 16+ years driving scalable go-to-market execution across global B2B organizations in Energy, Healthcare, and Technology.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get In Touch ↓</a>
+      <a href="#experience" class="btn-ghost">View Experience →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">16+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number">12K+</div>
+      <div class="stat-label">Incentive Plan Users</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number">$80M+</div>
+      <div class="stat-label">Compensation Managed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title reveal">The Professional<br><em style="font-style:italic; color:var(--accent)">Behind the Numbers</em></h2>
+      <div class="about-text reveal">
+        <p>Sales Incentive and Commissions professional with <strong>16+ years</strong> of progressive experience in sales incentive compensation administration and cross-functional stakeholder management across global B2B organizations in Energy, Healthcare, and Technology.</p>
+        <p>Proven track record managing end-to-end commission processing for <strong>12,000+ incentive plan users</strong>, directly supervising analyst teams, and owning platform rollouts (Xactly Incent).</p>
+        <p>Skilled in translating complex compensation plan requirements into actionable system configurations, conducting root-cause analyses, and leading process improvement initiatives that <strong>reduce error rates and increase operational efficiency</strong>.</p>
+        <p>Currently in <strong>Berlin, Germany</strong> completing an MBA at International University of Applied Sciences.</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.2rem;" class="reveal">Core Competencies</h3>
+      <div class="competencies reveal">
+        <div class="comp-item">Commission Administration</div>
+        <div class="comp-item">Xactly Incent (Expert)</div>
+        <div class="comp-item">Team Leadership</div>
+        <div class="comp-item">Process Improvement</div>
+        <div class="comp-item">Root-Cause Analysis</div>
+        <div class="comp-item">Reconciliation & Audit</div>
+        <div class="comp-item">Stakeholder Management</div>
+        <div class="comp-item">Salesforce & Power BI</div>
+        <div class="comp-item">SOX Compliance</div>
+        <div class="comp-item">Change Management</div>
+        <div class="comp-item">Agile / Scrum</div>
+        <div class="comp-item">Product Ownership</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2 class="section-title reveal">Career <em style="font-style:italic; color:var(--accent)">Timeline</em></h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">CrowdStrike</span>
+        <span class="exp-date">07/2024 — 11/2024</span>
+      </div>
+      <div class="exp-role">Subject-Matter Expert — Sales Compensation</div>
+      <ul class="exp-bullets">
+        <li>Managed end-to-end commission administration for <strong>600+ global sales reps</strong>, ensuring 100% on-time, accurate monthly payments via Excel and Xactly.</li>
+        <li>Led change management for annual plan rollouts, achieving a <strong>25% reduction</strong> in transition-related inquiries.</li>
+        <li>Performed root-cause analyses, reducing error rates by <strong>30%</strong> and improving process efficiency.</li>
+        <li>Developed SOX-aligned SOPs; reduced new team member onboarding time by <strong>20%</strong>.</li>
+        <li>Conducted monthly, quarterly, and annual commission audits resolving complex reconciliation issues.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">GE Healthcare</span>
+        <span class="exp-date">08/2023 — 07/2024</span>
+      </div>
+      <div class="exp-role">Lead Specialist — Commercial Excellence (Commissions)</div>
+      <ul class="exp-bullets">
+        <li>Partnered with leadership across <strong>South Asia, Korea, Africa, and Latin America</strong>, improving reporting efficiency by 30%.</li>
+        <li>Led transformation from static accrual to <strong>forecast-driven compensation model</strong>, boosting accuracy by 25%.</li>
+        <li>Designed Power BI dashboards monitoring KPIs: payout variances, cost-of-sales ratios, attainment.</li>
+        <li>Standardized global compensation reports via Oracle Fusion — <strong>100% on-time delivery</strong>.</li>
+        <li>Performed detailed SOX reviews, documenting controls and data flows across regions.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">Schneider Electric</span>
+        <span class="exp-date">01/2022 — 08/2023</span>
+      </div>
+      <div class="exp-role">Product Owner — Sales Incentive Compensation</div>
+      <ul class="exp-bullets">
+        <li>Owned end-to-end rollout of Xactly Incent across <strong>4 global business units</strong> for 12,000+ users.</li>
+        <li>Defined product backlog, translated requirements into user stories, collaborated with technical vendors.</li>
+        <li>Led annual plan transitions, consistently meeting sprint goals across global regions.</li>
+        <li>Liaised with Sales, HR, Finance, and IT as the Commissions lead on all cross-functional projects.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">Baker Hughes (GE Oil & Gas)</span>
+        <span class="exp-date">02/2019 — 01/2022</span>
+      </div>
+      <div class="exp-role">Lead Sales Operations Specialist — Revenue & Commissions</div>
+      <ul class="exp-bullets">
+        <li>Implemented scalable Xactly Incent programs for <strong>2,000+ global sales professionals</strong>.</li>
+        <li>Oversaw <strong>$80M+</strong> in compensation payments — full migration in an aggressive 8-week timeline with zero errors.</li>
+        <li>Automated data pipelines, reducing processing time from <strong>5 days to 2 hours</strong>.</li>
+        <li>Improved operational turnaround by <strong>40%</strong> through systemic root-cause analysis.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">General Electric</span>
+        <span class="exp-date">10/2016 — 02/2019</span>
+      </div>
+      <div class="exp-role">Lead Sales Operations Specialist</div>
+      <ul class="exp-bullets">
+        <li>Managed and mentored a <strong>team of 15 analysts</strong> across two geographies.</li>
+        <li>Led digital transformation — cloud-based reporting platform saving <strong>$600K+ annually</strong>.</li>
+        <li>Transitioned critical reporting from external vendor to in-house team, improving SOX audit readiness.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">General Electric</span>
+        <span class="exp-date">11/2011 — 10/2016</span>
+      </div>
+      <div class="exp-role">Lead Technical Sales Specialist</div>
+      <ul class="exp-bullets">
+        <li>Managed technical bids for Indian public utilities and T&D applications, securing <strong>$7M+</strong> in orders.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-company">Alstom</span>
+        <span class="exp-date">07/2007 — 11/2011</span>
+      </div>
+      <div class="exp-role">Design Engineer</div>
+      <ul class="exp-bullets">
+        <li>Supervised engineering delivery for eastern India power grid projects; improved on-time delivery to <strong>80%+</strong>.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">03 — Skills</div>
+  <h2 class="section-title reveal">Technical <em style="font-style:italic; color:var(--accent)">Arsenal</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">⚙️</div>
+      <div class="skill-card-title">Commission & ICM Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Xactly Incent (Expert)</span>
+        <span class="skill-tag">Microsoft Excel (Advanced)</span>
+        <span class="skill-tag">Varicent</span>
+        <span class="skill-tag">SAP Callidus</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">Analytics & Reporting</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Power BI</span>
+        <span class="skill-tag">Oracle Fusion</span>
+        <span class="skill-tag">JIRA</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Statistical Modelling</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🔗</div>
+      <div class="skill-card-title">CRM & ERP</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Salesforce</span>
+        <span class="skill-tag">HubSpot</span>
+        <span class="skill-tag">Oracle Fusion</span>
+        <span class="skill-tag">SAP</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🏗️</div>
+      <div class="skill-card-title">Methodology</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Product Ownership</span>
+        <span class="skill-tag">SOX Controls</span>
+        <span class="skill-tag">Change Management</span>
+        <span class="skill-tag">Roadmap Planning</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">Emerging: AI & Data Science</div>
+      <div class="skill-tags">
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">RAG Pipelines</span>
+        <span class="skill-tag">Regression Analysis</span>
+        <span class="skill-tag">Hypothesis Testing</span>
+        <span class="skill-tag">Predictive Modelling</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🌍</div>
+      <div class="skill-card-title">Compliance & Governance</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SOX Compliance</span>
+        <span class="skill-tag">EU Pay Transparency</span>
+        <span class="skill-tag">Pay Equity Reporting</span>
+        <span class="skill-tag">Audit Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">04 — Education</div>
+  <h2 class="section-title reveal">Academic <em style="font-style:italic; color:var(--accent)">Foundation</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-card-accent"></div>
+      <div class="edu-school">IU University of Applied Sciences</div>
+      <div class="edu-degree">Master of Business Administration (MBA)</div>
+      <div class="edu-year">April 2025 — Present · Berlin, Germany</div>
+      <div class="edu-detail">Strategic Management · Leadership · Innovation & Entrepreneurship · International Marketing</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-card-accent"></div>
+      <div class="edu-school">Great Learning · India</div>
+      <div class="edu-degree">Data Science Program</div>
+      <div class="edu-year">Completed</div>
+      <div class="edu-detail">Multivariate Regression · Significance Testing · Hypothesis Testing · Python (Pandas, NumPy, Scikit-learn) · Predictive Modelling</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-card-accent"></div>
+      <div class="edu-school">Gauhati University · Guwahati, India</div>
+      <div class="edu-degree">Bachelor of Engineering — Electrical Engineering</div>
+      <div class="edu-year">2003 — 2007</div>
+      <div class="edu-detail">Quantitative engineering foundation underpinning analytical and systems thinking.</div>
+    </div>
+    <div style="padding: 2.5rem; border: 1px solid rgba(200,169,110,0.15);" class="reveal">
+      <h3 style="font-family:'Playfair Display',serif; color:var(--accent); margin-bottom:1.2rem; font-size:1.1rem;">Certifications</h3>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-icon">✦</div>
+          <div class="cert-name">Salesforce Sales Operations Certificate</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">✦</div>
+          <div class="cert-name">Xactly Incent Level 1 Certification</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">✦</div>
+          <div class="cert-name">Revenue Operations — HubSpot Academy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;">05 — Contact</div>
+    <h2 class="section-title reveal">Let's <em style="font-style:italic; color:var(--accent)">Connect</em></h2>
+    <p class="contact-intro reveal">Open to Senior Sales Compensation, Revenue Operations, and Product Owner roles across Germany and Europe. Also actively exploring AI-powered startup opportunities in the compensation space.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:dutta.santanu@gmail.com" class="contact-link">
+        <span>✉</span> dutta.santanu@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/santanudutta2204" target="_blank" class="contact-link">
+        <span>in</span> LinkedIn Profile
+      </a>
+      <a href="tel:+4917631284155" class="contact-link">
+        <span>☎</span> +49 176 31284155
+      </a>
+    </div>
+    <div class="reveal" style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--gray); letter-spacing:0.1em;">
+      Berlin, Germany · Available Immediately
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Santanu Dutta</div>
+  <div>Sales Incentive & Commissions Leader · Berlin, Germany</div>
+  <div>© 2025</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '56px'; ring.style.height = '56px';
+      cursor.style.transform = 'translate(-50%,-50%) scale(0)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
